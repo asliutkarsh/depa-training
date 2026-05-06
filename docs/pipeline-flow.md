@@ -50,7 +50,7 @@ sequenceDiagram
     participant J as Join Step
     participant DS as Dataset Loader
     participant M as Model Loader
-    participant OPT as Optimizer
+    participant OPTIM as Optimizer
     participant L as Loss Function
     participant PE2 as Privacy Engine
     participant T as Training Loop
@@ -82,8 +82,8 @@ sequenceDiagram
     M->>M: OR Safetensors → ModelFactory
     M->>M: Copy for non-private baseline (if DP)
 
-    TD->>OPT: load_optimizer()
-    OPT->>OPT: SGD / Adam / etc.
+    TD->>OPTIM: load_optimizer()
+    OPTIM->>OPTIM: SGD / Adam / etc.
 
     TD->>L: load_loss_fn()
     L->>L: BCELoss / CrossEntropyLoss / custom
